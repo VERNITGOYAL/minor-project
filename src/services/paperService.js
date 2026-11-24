@@ -72,6 +72,19 @@ export async function uploadPaper(file) {
   return data.paper;
 }
 
+export async function checkPaperFormat(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await apiFetch("/api/formats/check", {
+    method: "POST",
+    headers: authHeaders(),
+    body: formData,
+  });
+
+  return parseResponse(response, "Unable to check paper format.");
+}
+
 export async function removePaper(id) {
   const response = await apiFetch(`/api/papers/${id}`, {
     method: "DELETE",

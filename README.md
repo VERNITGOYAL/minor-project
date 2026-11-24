@@ -506,3 +506,15 @@ git commit -m "message"
 git push
 Build frontend
 npm run build
+
+20. Research Paper Format Checker
+Open **Formats** in the authenticated workspace sidebar and upload a PDF (up
+to 50 MB). The backend checks extractable text and page geometry against common
+IEEE, ACM, APA 7th, MLA 9th, Chicago 17th, and Harvard conventions, then shows
+the closest match, per-style scores, and individual checks. The uploaded file
+is processed for the request and is not saved to the paper library.
+
+The checker is heuristic, not a publisher-template validator. Scanned/image-only
+PDFs require OCR, and this feature does not alter the source PDF or provide a
+reformatted download. Always compare a final manuscript with the target venue's
+official author instructions.

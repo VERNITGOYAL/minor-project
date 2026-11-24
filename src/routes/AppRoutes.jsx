@@ -15,6 +15,7 @@ import DashboardLayout from "../layout/DashboardLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import VerifyOTP from "../pages/auth/VerifyOTP";
 import PasswordReset from "../pages/auth/PasswordReset";
+import Formats from "../pages/formats/Formats";
 
 function AppRoutes() {
   return (
@@ -31,6 +32,7 @@ function AppRoutes() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/upload" element={<UploadPapers />} />
             <Route path="/paper-analysis" element={<PaperAnalysis />} />
+            <Route path="/formats" element={<Formats />} />
             <Route path="/chat" element={<Chat />} />
             <Route path="/comparison" element={<Comparison />} />
             <Route path="/research-gaps" element={<ResearchGaps />} />

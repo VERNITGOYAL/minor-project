@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import {
   Bot,
   ChevronRight,
+  ClipboardCheck,
   FileText,
   GitCompare,
   LayoutDashboard,
@@ -21,6 +22,7 @@ const navigation = [
   { label: "Upload papers", icon: Upload, path: "/upload" },
   { label: "My library", icon: Library, path: "/library" },
   { label: "Paper analysis", icon: FileText, path: "/paper-analysis" },
+  { label: "Formats", icon: ClipboardCheck, path: "/formats" },
   { label: "Chat assistant", icon: Bot, path: "/chat" },
   { label: "Paper comparison", icon: GitCompare, path: "/comparison" },
   { label: "Research gap analysis", icon: Search, path: "/research-gaps" },

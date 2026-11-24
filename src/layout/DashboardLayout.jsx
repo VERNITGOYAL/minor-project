@@ -9,6 +9,7 @@ const viewNames = {
   "/dashboard": "Home",
   "/upload": "Upload papers",
   "/paper-analysis": "Paper analysis",
+  "/formats": "Formats",
   "/chat": "Chat assistant",
   "/comparison": "Paper comparison",
   "/research-gaps": "Research gap analysis",
