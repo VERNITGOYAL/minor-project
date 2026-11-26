@@ -8,6 +8,7 @@ from app.api.routes.papers import router as papers_router
 from app.api.routes.auth import router as auth_router
 from app.api.routes.chat import router as chat_router
 from app.api.routes.formats import router as formats_router
+from app.api.routes.research import router as research_router
 
 
 # Create all database tables
@@ -40,6 +41,7 @@ app.include_router(auth_router)
 app.include_router(papers_router)
 app.include_router(chat_router)
 app.include_router(formats_router)
+app.include_router(research_router)
 
 
 @app.get("/")

@@ -50,6 +50,7 @@ uploads/
 storage/
 media/
 backend/data/chroma_db/
+backend/app/data/
 
 # =========================
 # IDE

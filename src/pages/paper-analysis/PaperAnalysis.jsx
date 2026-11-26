@@ -14,6 +14,7 @@ import {
 import { Link } from "react-router-dom";
 import { analyzePaper } from "../../services/paperService";
 import { usePaperStore } from "../../store/paperStore";
+import { formatDisplayValue } from "../../utils/formatDisplayValue";
 
 const sections = [
   { label: "Summary", icon: BookOpen },
@@ -22,27 +23,6 @@ const sections = [
   { label: "Authors", icon: UserRound },
   { label: "Metadata", icon: Quote },
 ];
-
-function formatDisplayValue(value) {
-  if (Array.isArray(value)) {
-    return value.map(formatDisplayValue).filter(Boolean).join(", ");
-  }
-  if (value && typeof value === "object") {
-    return Object.entries(value)
-      .map(([key, item]) => {
-        const formattedItem = formatDisplayValue(item);
-        return formattedItem ? `${key}: ${formattedItem}` : key;
-      })
-      .join("; ");
-  }
-  if (typeof value === "string" || typeof value === "number") {
-    return String(value);
-  }
-  if (typeof value === "boolean") {
-    return value ? "Yes" : "No";
-  }
-  return "";
-}
 
 function AnalysisField({ label, value }) {
   const displayValue = formatDisplayValue(value);

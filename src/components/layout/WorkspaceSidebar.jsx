@@ -11,6 +11,7 @@ import {
   Network,
   Search,
   Settings,
+  Trophy,
   Upload,
   X,
 } from "lucide-react";
@@ -27,6 +28,7 @@ const navigation = [
   { label: "Paper comparison", icon: GitCompare, path: "/comparison" },
   { label: "Research gap analysis", icon: Search, path: "/research-gaps" },
   { label: "Knowledge graph", icon: Network, path: "/knowledge-graph" },
+  { label: "Paper ranking", icon: Trophy, path: "/paper-ranking" },
   { label: "Settings", icon: Settings, path: "/settings" },
 ];
 

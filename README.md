@@ -518,3 +518,38 @@ The checker is heuristic, not a publisher-template validator. Scanned/image-only
 PDFs require OCR, and this feature does not alter the source PDF or provide a
 reformatted download. Always compare a final manuscript with the target venue's
 official author instructions.
+
+21. Research discovery, gap analysis, and knowledge graph
+The authenticated workspace includes **Research gap analysis**, **Knowledge
+graph**, and **Paper ranking**. From any of these pages, run the analysis to
+extract text from your selected library papers, search Semantic Scholar,
+OpenAlex, and Crossref, identify evidence-backed research gaps, generate a
+knowledge graph, and rank related papers by relevance. Ranking shows the score
+breakdown and matched terms. AI-generated directions are shown separately from
+evidence-backed gaps. Research gap analysis, knowledge graph, and paper ranking
+each have an independent paper selector, so you can choose a subset of your
+library for each feature instead of analyzing every uploaded paper. The graph
+includes a separate node for each selected upload, and selecting a node shows
+its properties and connected papers or concepts. Gap analysis and graph
+generation require at least two selected papers.
+
+The backend analyzes only papers owned by the signed-in user. A request can
+include up to 20 paper IDs and is limited to the configured
+`PAPERDIFF_MAX_EXTRACTED_CHARS` (400,000 characters by default). Scholarly
+search uses public APIs; no API keys are required, though network access is
+needed for discovery. Embeddings use deterministic local lexical scoring by
+default. Provider settings and optional integrations are in
+`backend/app/paperdiff/config.py`.
+
+The frontend calls `POST /api/research/analyze` with `{"paper_ids": [1, 2]}`.
+The response contains the paper profile, ranked discovery results, research
+gaps and evidence, and graph nodes and edges. The analysis is held in the
+current browser session; run it again after refreshing the app.
+
+22. Paper comparison
+Select two to four papers in **Paper comparison**, then choose **Analyze
+comparison**. The side-by-side results include summaries, objectives, models,
+methods, datasets, accuracy, other metrics, findings, limitations, and source
+page excerpts. Missing details are marked as not specified; the comparison
+reuses the per-paper RAG analysis and requires `GROQ_API_KEY` in `backend/.env`.
+Each paper reports its own analysis error if processing fails.

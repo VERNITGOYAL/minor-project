@@ -16,6 +16,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import VerifyOTP from "../pages/auth/VerifyOTP";
 import PasswordReset from "../pages/auth/PasswordReset";
 import Formats from "../pages/formats/Formats";
+import PaperRanking from "../pages/paper-ranking/PaperRanking";
 
 function AppRoutes() {
   return (
@@ -37,6 +38,7 @@ function AppRoutes() {
             <Route path="/comparison" element={<Comparison />} />
             <Route path="/research-gaps" element={<ResearchGaps />} />
             <Route path="/knowledge-graph" element={<KnowledgeGraph />} />
+            <Route path="/paper-ranking" element={<PaperRanking />} />
             <Route path="/library" element={<Library />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/profile" element={<Profile />} />
